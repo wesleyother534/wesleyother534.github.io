@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>keepframe - Duplicate &amp; Similar Photo Finder for Windows</title>
+<meta name="description" content="keepframe is a free Windows app that finds duplicate and similar photos using local AI. Keep the best frame from every burst, delete the rest, and clean up your photo library in minutes.">
+<meta name="keywords" content="keepframe, duplicate photo finder, similar images, photo culling, burst photo cleaner, local AI photo app, Windows photo organizer, DINOv2, ONNX Runtime, PySide6">
+<meta name="author" content="keepframe">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6c5ce7">
+<link rel="canonical" href="https://github.com/wesleyother534/keepframe">
+<meta property="og:type" content="website">
+<meta property="og:title" content="keepframe - Duplicate &amp; Similar Photo Finder for Windows">
+<meta property="og:description" content="Find the best frame, clear the rest. keepframe uses local AI to find duplicate and near-identical photos on your Windows PC, so you can keep the sharpest shot and delete the rest.">
+<meta property="og:url" content="https://github.com/wesleyother534/keepframe">
+<meta property="og:image" content="https://github.com/wesleyother534/keepframe/raw/main/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="keepframe - Duplicate &amp; Similar Photo Finder for Windows">
+<meta name="twitter:description" content="Find the best frame, clear the rest. Local AI photo culling for Windows. No uploading, no accounts, no cloud.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "keepframe",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "MultimediaApplication",
+  "description": "Duplicate and similar photo finder with local AI for Windows. Find the best frame, clear the rest.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "downloadUrl": "https://github.com/wesleyother534/keepframe/releases"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #f6f7fb;
+    color: #2d3342;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px 64px 20px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 6px 24px rgba(28, 33, 51, 0.08);
+    padding: 36px 34px;
+    margin-bottom: 26px;
+  }
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    color: #1c2133;
+    margin: 0 0 16px 0;
+  }
+  h2 {
+    font-size: 1.4rem;
+    line-height: 1.3;
+    color: #1c2133;
+    margin: 38px 0 12px 0;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    color: #3b4256;
+    margin: 26px 0 8px 0;
+  }
+  p { margin: 0 0 16px 0; }
+  ul, ol { margin: 0 0 18px 0; padding-left: 24px; }
+  li { margin-bottom: 9px; }
+  a { color: #5b4bd6; }
+  .lead {
+    font-size: 1.1rem;
+    color: #4a5165;
+  }
+  .badge-button {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 6px auto 22px auto;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6c5ce7 0%, #e17055 100%);
+    padding: 18px 26px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(108, 92, 231, 0.34);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .badge-button:hover,
+  .badge-button:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(108, 92, 231, 0.42);
+    color: #ffffff;
+  }
+  .badge-sub {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    opacity: 0.92;
+    margin-top: 6px;
+  }
+  .note {
+    background: #f2f0ff;
+    border-left: 5px solid #6c5ce7;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 22px 0;
+    color: #36304f;
+  }
+  .window-box {
+    background: #fbfbfd;
+    border: 1px solid #e3e6ef;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 18px 0;
+  }
+  .window-box h3 { margin-top: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 22px 0 8px 0;
+  }
+  .grid-item {
+    background: #f9f9fd;
+    border: 1px solid #e8eaf2;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(28, 33, 51, 0.04);
+  }
+  .grid-item h3 { margin: 0 0 6px 0; font-size: 1.02rem; }
+  .grid-item p { margin: 0; font-size: 0.95rem; color: #545b70; }
+  hr {
+    border: none;
+    border-top: 1px solid #e6e8f0;
+    margin: 34px 0;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.88rem;
+    color: #7a8199;
+    padding: 8px 20px 0 20px;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .card { padding: 24px 20px; border-radius: 14px; }
+    h1 { font-size: 1.6rem; }
+    h2 { font-size: 1.22rem; }
+    .badge-button { font-size: 1rem; padding: 16px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card">
+    <h1>📷 keepframe - Find the Best Frame, Clear the Rest</h1>
+
+    <p class="lead">keepframe is a Windows application that finds duplicate and near-identical photos in your collection and helps you keep only the best one. It uses local artificial intelligence that runs entirely on your own computer, so your pictures never leave your PC.</p>
+
+    <a class="badge-button" href="https://github.com/wesleyother534/keepframe/releases">
+      Download keepframe for Windows
+      <span class="badge-sub">Free · No account required · Runs offline</span>
+    </a>
+
+    <p>If you have ever taken ten photos of the same birthday cake, the same sunset, or the same smiling group of friends and then could not decide which one to keep, keepframe was built for you. It looks through your folders, groups together the shots that look almost the same, and shows you the group in a simple review window. You pick the winner, mark the rest for removal, and your photo library gets smaller and tidier in a single sitting.</p>
+
+    <div class="note">
+      <strong>No technical knowledge needed.</strong> You do not need to install Python, run commands, or edit configuration files. keepframe is a normal Windows program that you download, open, and use with your mouse.
+    </div>
+  </div>
+
+  <div class="card">
+
+    <h2>✨ What keepframe Does for You</h2>
+
+    <p>Most people think they have thousands of photos. In reality, a large share of those photos are repeats: burst sequences from a phone camera, accidental double-saves, exported copies, and near-identical shots where only the subject's blinking eyes differ. keepframe concentrates on exactly that problem.</p>
+
+    <div class="grid">
+      <div class="grid-item">
+        <h3>🔁 Exact duplicates</h3>
+        <p>Finds files that are byte-for-byte copies of each other, even when they sit in different folders or carry different file names.</p>
+      </div>
+      <div class="grid-item">
+        <h3>👀 Similar photos</h3>
+        <p>Groups photos that show the same scene or subject from slightly different moments, angles, or exposures.</p>
+      </div>
+      <div class="grid-item">
+        <h3>⚡ Burst sequences</h3>
+        <p>Separates the dozens of frames your camera fired off in two seconds and ranks them so the sharpest one rises to the top.</p>
+      </div>
+      <div class="grid-item">
+        <h3>🧠 Local AI matching</h3>
+        <p>Understands what is actually in a picture, not just its file size or date, so it does not confuse two different sunsets.</p>
+      </div>
+      <div class="grid-item">
+        <h3>🔒 Private by design</h3>
+        <p>Every comparison happens on your own machine. There is no upload step, no account, and no cloud service in the loop.</p>
+      </div>
+      <div class="grid-item">
+        <h3>🖱️ Simple review flow</h3>
+        <p>Groups appear as side-by-side thumbnails. Click the keeper, confirm, and move to the next group.</p>
+      </div>
+    </div>
+
+    <h2>💻 What You Need Before You Start</h2>
+
+    <p>keepframe is made for desktop and laptop computers running Windows. Before you download, take a moment to confirm that your computer meets these comfortable minimums:</p>
+
+    <div class="window-box">
+      <h3>Recommended setup</h3>
+      <ul>
+        <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit</li>
+        <li><strong>Memory:</strong> 8 GB of RAM or more (16 GB is comfortable for very large libraries)</li>
+        <li><strong>Free disk space:</strong> around 2 GB for the application and its AI model files</li>
+        <li><strong>Processor:</strong> a modern Intel or AMD processor from the last several years</li>
+        <li><strong>Display:</strong> any screen resolution of 1280 × 720 or higher</li>
+        <li><strong>Internet:</strong> needed only to download the application, not to run it</li>
+      </ul>
+    </div>
+
+    <p>You do not need a dedicated graphics card. keepframe is designed to work on ordinary office laptops and family computers, so a machine you already use for email and browsing is very likely to be good enough.</p>
+
+    <h2>🚀 Download and Setup</h2>
+
+    <p>Everything starts on the official releases page. Visit this link to download the application.</p>
+
+    <p style="text-align: center; margin: 26px 0;">
+      <a class="badge-button" style="margin: 0 auto;" href="https://github.com/wesleyother534/keepframe/releases">
+        Go to the keepframe releases page
+        <span class="badge-sub">Latest Windows build</span>
+      </a>
+    </p>
+
+    <p>On that page you will see a list of published versions, with the newest one at the top. Each version lists the files that belong to it. Choose the most recent version, since it contains the newest matching improvements and the fewest bugs.</p>
+
+    <h3>Step by step</h3>
+    <ol>
+      <li>Open the releases page using the button above.</li>
+      <li>Find the newest release at the top of the list and read the short description that comes with it.</li>
+      <li>Look at the files attached to that release and pick the one intended for Windows.</li>
+      <li>Click the file name to start the download. Your browser will show the progress in its downloads area.</li>
+      <li>When the download finishes, open your <strong>Downloads</strong> folder. You can reach it from the folder icon on your taskbar or by pressing <strong>Windows key + E</strong> and clicking Downloads on the left.</li>
+      <li>Start keepframe from the downloaded file. If Windows shows a blue or yellow security prompt asking whether you want to run the app from an unknown publisher, choose the option that lets you continue — this is the standard warning Windows shows for any application downloaded from the internet, including this one.</li>
+      <li>Wait a moment while the window opens. On the very first launch keepframe prepares its AI model, which can take a little longer than later starts.</li>
+    </ol>
+
+    <div class="note">
+      <strong>Keep the folder in mind.</strong> Make a note of where you saved the application so you can open it again later. The download page shows the exact file name for each release, so you always know what you are looking for.
+    </div>
+
+    <h2>🧭 Your First Scan, Step by Step</h2>
+
+    <p>The first run is intentionally short. keepframe does not ask you to create an account, sign in, or configure anything complicated. It simply asks where your photos live.</p>
+
+    <h3>1. Choose a folder to scan</h3>
+    <p>Click the folder selection area and browse to the place where your photos are stored. This is usually <em>Pictures</em> in your user folder, but it could just as easily be a folder on an external drive, a memory card, or a synced cloud folder. Start with one folder rather than your entire drive — a smaller first scan gives you a feel for the app in a couple of minutes.</p>
+
+    <h3>2. Start the scan</h3>
+    <p>Press the scan button and let keepframe work. It reads each image, builds a compact digital fingerprint of what the picture contains, and compares those fingerprints against one another. How long this takes depends on how many photos you selected: a few hundred photos finish quickly, while tens of thousands can take a while longer.</p>
+
+    <h3>3. Review the groups</h3>
+    <p>When the scan completes, keepframe presents your photos in groups. Each group holds one original shot and the photos that look like it. The app suggests which frame is the strongest — typically the sharpest and most fully focused — but the decision is always yours.</p>
+
+    <h3>4. Keep the best, clear the rest</h3>
+    <p>Click the photo you want to keep. Mark the others for removal. keepframe collects your choices and shows a final confirmation before anything is changed on disk. Review that list once more, then confirm. Your chosen photos stay exactly where they were.</p>
+
+    <h3>5. Move on to the next folder</h3>
+    <p>Repeat with your other photo folders whenever you have a spare half hour. Many people clean one folder per week and end up with a library that is noticeably smaller without losing a single meaningful memory.</p>
+
+    <h2>🧠 How the Local AI Works, in Plain Language</h2>
+
+    <p>Traditional duplicate finders compare file sizes, names, or dates. That works for exact copies but fails completely on real-world photos, because two shots taken a second apart have different sizes and different names while being visually almost identical.</p>
+
+    <p>keepframe takes a different approach. It uses a vision model — a type of artificial intelligence trained to understand images — to turn each photo into a short numerical description of what it shows. Two photos of the same beach at the same moment produce very similar descriptions, while a beach and a bedroom produce very different ones. Comparing those descriptions is fast and surprisingly accurate, even when the photos have been resized, rotated, or saved in a different format.</p>
+
+    <p>All of this runs on your own processor through a local inference engine. There is no server involved, no upload, and no waiting on your internet connection. That is also why keepframe keeps working perfectly on a plane, in a train, or anywhere else without Wi-Fi.</p>
+
+    <h2>🗂️ Practical Tips for a Cleaner Library</h2>
+    <ul>
+      <li><strong>Scan one big folder at a time.</strong> Doing your whole photo library in one go is possible, but scanning folder by folder keeps each review session short and focused.</li>
+      <li><strong>Review before you confirm.</strong> The confirmation step exists so you can catch a mistaken choice before it matters.</li>
+      <li><strong>Start with your largest folders.</strong> Phone camera folders and screenshot folders usually contain the highest concentration of repeats.</li>
+      <li><strong>Sort by group size.</strong> Groups with many near-identical frames are the fastest wins — a burst of thirty shots becomes one photo in a few clicks.</li>
+      <li><strong>Repeat after big imports.</strong> Run a fresh scan after copying a new batch of photos from your phone or camera.</li>
+      <li><strong>Keep a backup.</strong> Before any large cleanup session, copy the folder to an external drive. This is good practice for any photo management task.</li>
+    </ul>
+
+    <h2>❓ Questions People Ask</h2>
+
+    <h3>Is keepframe free?</h3>
+    <p>Yes. The application is downloadable from the releases page at no cost, with no subscription and no account.</p>
+
+    <h3>Do my photos get uploaded anywhere?</h3>
+    <p>No. All scanning and comparison happens on your computer. Your photos stay on your disk for the entire process.</p>
+
+    <h3>Will it delete photos without asking?</h3>
+    <p>No. keepframe shows you a confirmation list before any file is changed. You stay in control of every removal.</p>
+
+    <h3>Does it work on a laptop without a powerful graphics card?</h3>
+    <p>Yes. The app is built to run on ordinary processors, so a standard Windows laptop is enough.</p>
+
+    <h3>What file types does it handle?</h3>
+    <p>keepframe works with the common photo formats produced by phones and cameras, including JPEG, PNG, and standard RAW-capable image workflows.</p>
+
+    <h3>Can I use it on an external drive?</h3>
+    <p>Yes. Point the folder selection at any drive letter visible in Windows Explorer, including USB drives and memory cards.</p>
+
+    <h3>What if the window does not open?</h3>
+    <p>Close the app completely, restart your computer, and open it again. If the problem continues, make sure you downloaded the newest release, since older versions may not include the latest fixes.</p>
+
+    <h3>Can I scan several folders at once?</h3>
+    <p>You can add multiple folders to a scan. Each folder is treated as a separate source, and results are grouped across all of them so duplicates spread between folders are also caught.</p>
+
+    <hr>
+
+    <h2>💬 Share Feedback and Follow Updates</h2>
+
+    <p>keepframe improves when users describe what they run into. If a scan misses a pair of photos you expected it to catch, or catches something that clearly should not be grouped, that report is genuinely useful. The project page is the place to open a discussion, report an issue, or suggest a feature. Version announcements and improvements are published on the same releases page you used to download the app, so bookmark it and check back occasionally for newer builds.</p>
+
+    <p>If you find the app useful, passing the link to a friend with an overflowing photo library is a simple way to help it grow.</p>
+
+  </div>
+
+  <footer>
+    keepframe · Duplicate and similar photo finder with local AI for Windows
+  </footer>
+
+</div>
+</body>
+</html>
